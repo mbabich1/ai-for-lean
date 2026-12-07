@@ -10,9 +10,9 @@ mathematically from more basic theorems.
 
 
 The square root of 2 is irrational.
---/
 
-/--
+(Generated code below)
+
 Helper Lemma 1: Parity of squares.
 If `n^2` is even, then `n` itself must be even.
 Proof by contrapositive: if `n` is odd (`n = 2*k + 1`), then `n^2` is odd.
