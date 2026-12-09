@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Tactic
+
+/-!
+Module that contains basic arithmetic
+-/
 
 namespace AreaDissectionProof
 
@@ -312,4 +316,3 @@ theorem pythagoras_by_calculus {R : Type} [DiffRing R] (T : OrthogonalTrajectory
     _   = T.c * T.c := by rw [add_zero]
 
 end DifferentialInvariantProof
-
