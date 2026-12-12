@@ -3,23 +3,49 @@ import polars as pl
 import argparse
 
 # TODO: take a list of indices, .shuffle(seed=1234) them, take the head of the
-# list (say 500), and then sort them to sample from the proofs.
+# list (say 500), and then sort them to sample from the proofs? or some other
+# way of obtaining a shuffled range of proofs in a way where the proofs
+# selected are reproducable.
 
-# The path is the path to lean.jsonl
-def load_row(path, n):
+def load_row(path, n, c):
     # Note that it's a lf (lazy frame), not a df. The file is huge.
     lf = pl.scan_ndjson(path)
-    selection = lf.slice(n, 1).collect()
-    print(selection['problem'][0])
-    print('\n\n')
-    print(selection['lean_header'][0] + '\n\n' + selection['formal_statement'][0])
+    selection = lf.slice(n, c).collect()
+    for i in range(selection.shape[0]):
+        print('The problem statement is as follows:\n')
+        print(selection['problem'][i])
+        print('\nThe incomplete Lean 4 code, with one or more '\
+              '"sorry" that MUST be replaced, is as follows:\n')
+        print('```lean')
+        print(selection['lean_header'][i] + '\n\n' + selection['formal_statement'][i])
+        print('```')
 
+# TODO: Add prompt(s) to the file, including the potential to K-shot (1 or 3?)
+# with already-checked proofs to see if it improves output. (The proofs would
+# need their indices stored so that they are not paired with themselves.)
 def main():
+    """
+    The direct command line entry point to this file.
+
+    Usage examples:
+
+    python load_data.py ../lean.jsonl
+
+    python load_data.py ../lean.jsonl -n 42
+
+    python load_data.py ../lean.jsonl -n 1 -c 2
+    """
     parser = argparse.ArgumentParser()
-    parser.add_argument("path")
+    parser.add_argument("path", help="the path to lean.jsonl or an equivalently-structured dataset")
+    parser.add_argument("-n", "--start", help="the index n to start at")
+    parser.add_argument("-c", "--count", help="how many consecutive entries to fetch")
+    parser
     args = parser.parse_args()
     path = args.path
-    load_row(path, 1234)
+    n = args.start or 0
+    c = args.count or 1
+    print(f'From {path} at index {n} loading {c} problems(s)...\n')
+    load_row(path, int(n), int(c))
 
 if __name__ == "__main__":
     main()
