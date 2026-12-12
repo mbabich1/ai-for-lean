@@ -1,3 +1,4 @@
 /.lake
 .venv
 lean.jsonl
+ai_for_lean.egg-info

@@ -1,0 +1,13 @@
+[project]
+name = "ai_for_lean"
+version = "0.1" # start at 1 on Friday, increment 1 each day?
+description = "UMBC CMSC 671 Fall 2026 Project"
+dependencies = [ "polars",
+                 "google-genai" ]
+
+[build-systems]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["afl*"]
