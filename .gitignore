@@ -3,3 +3,4 @@
 lean.jsonl
 ai_for_lean.egg-info
 .env
+*pyc

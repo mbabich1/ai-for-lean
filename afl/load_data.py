@@ -1,6 +1,5 @@
 import polars as pl
-
-import argparse
+from args import parse_cmd_args
 
 # TODO: take a list of indices, .shuffle(seed=1234) them, take the head of the
 # list (say 500), and then sort them to sample from the proofs? or some other
@@ -65,15 +64,7 @@ def main():
 
     python load_data.py ../lean.jsonl -n 1 -c 2
     """
-    parser = argparse.ArgumentParser()
-    parser.add_argument("path", help="the path to lean.jsonl or an equivalently-structured dataset")
-    parser.add_argument("-n", "--start", help="the index n to start at")
-    parser.add_argument("-c", "--count", help="how many consecutive entries to fetch")
-    parser
-    args = parser.parse_args()
-    path = args.path
-    n = args.start and int(args.start) or 0
-    c = args.count and int(args.count) or 1
+    path, n, c = parse_cmd_args()
     print(f'From {path} at index {n} loading {c} problems(s)...')
     print(load_rows_into_subprompt(path, n, c))
     # print(load_rows_into_subprompt_list(path, n, c))
