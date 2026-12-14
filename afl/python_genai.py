@@ -2,24 +2,13 @@ import load_data
 from google import genai
 from dotenv import load_dotenv
 import os
-import argparse
+from args import parse_cmd_args
 
 GEMINAI_MODEL = "geminai-3.5-flash"
 
-def arugmnet_parser():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("path", help="the path to lean.jsonl or an equivalently-structured dataset")
-    parser.add_argument("-n", "--start", help="the index n to start at")
-    parser.add_argument("-c", "--count", help="how many consecutive entries to fetch")
-    parser
-    args = parser.parse_args()
-    path = args.path
-    n = args.start or 0
-    c = args.count or 1
-    return path, n, c
-
 def prompt_with_lean(client):
-    path, n, c = arugmnet_parser()
+    path, n, c = parse_cmd_args()
+    print(f'{path} {n} {c}')
     problem_subprompt = load_data.load_rows_into_subprompt(path, n, c)
     interaction = client.interactions.create(
         model=GEMINAI_MODEL,
