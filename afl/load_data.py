@@ -50,6 +50,12 @@ def load_row_as_subprompt(path, n):
     df = create_dataframe(path, n, 1)
     return create_problem_subprompt(df, 0)
 
+def load_main_prompt(prompt_path):
+    if not prompt_path:
+        return ''
+    with open(prompt_path, 'r') as file:
+        return file.read()
+
 # TODO: The full prompts and the k-shot examples (1 or 3 already-verified
 # proofs# distinct from the selected proofs); they might belong in another file
 def main():
@@ -64,9 +70,9 @@ def main():
 
     python load_data.py ../lean.jsonl -n 1 -c 2
     """
-    path, n, c = parse_cmd_args()
-    print(f'From {path} at index {n} loading {c} problems(s)...')
-    print(load_rows_into_subprompt(path, n, c))
+    path, n, c, prompt = parse_cmd_args()
+    # print(f'From {path} at index {n} loading {c} problems(s) with prompt {prompt}')
+    print(load_main_prompt(prompt) + load_rows_into_subprompt(path, n, c))
     # print(load_rows_into_subprompt_list(path, n, c))
     # print(load_row_as_subprompt(path, n))
 
