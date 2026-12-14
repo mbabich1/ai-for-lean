@@ -26,5 +26,21 @@ pip install --editable .
 
 This will fetch the dependencies. This project uses Polars for the
 dataframes because of the large size of `lean.jsonl` and uses the
-`google-genai` library to interact with Gemini to generate Lean
-proofs.
+`google-genai` library to interact with Gemini to generate Lean proofs
+through the API. The code was not fully developed because of extremely
+aggressive rate limiting, but could be further explored for a longer
+term project.
+
+Additionally, the prompt can be generated directly. This avoids rate
+limits by copying and pasting into the chat web interface.
+
+Inside of the venv and while in the same directory as this README
+file, this can be done as follows:
+
+```bash
+python afl/load_data.py lean.jsonl -n 1234 -p prompt.md
+```
+
+Replace "prompt.md" with whichever prompt you are using and 1234 with
+whichever number proof you want to provide, ideally from a random
+list.
