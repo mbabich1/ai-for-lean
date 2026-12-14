@@ -6,47 +6,80 @@ open BigOperators Real Nat Topology Rat
 
 /--
 Command:
-python afl/load_data.py lean.jsonl -n 4 -p prompt.md
+python afl/load_data.py lean.jsonl -n 4 -p main_prompt.md
 --/
 
 theorem problem_158563 :
   (11 ^ 41 ≡ 11 [MOD 451]) ∧
   (11 ^ 41 ≡ 11 [MOD 41]) ∧
   (11 ^ 41 ≡ 11 [MOD 11]) := by
+  -- Step 1: Show 11 ^ 41 ≡ 11 [MOD 41] by repeated squaring to obtain 11 ^ 40 ≡ 1 [MOD 41]
+  have h2 : 11 ^ 2 ≡ 39 [MOD 41] := by
+    rw [Nat.ModEq]
+    norm_num
+  have h4 : 11 ^ 4 ≡ 4 [MOD 41] := by
+    have h4a : (11 ^ 2) ^ 2 ≡ 39 ^ 2 [MOD 41] := Nat.ModEq.pow 2 h2
+    have h4b : 39 ^ 2 ≡ 4 [MOD 41] := by
+      rw [Nat.ModEq]
+      norm_num
+    have h4c : 11 ^ 4 = (11 ^ 2) ^ 2 := by rw [← pow_mul]
+    rw [h4c]
+    exact Nat.ModEq.trans h4a h4b
+  have h8 : 11 ^ 8 ≡ 16 [MOD 41] := by
+    have h8a : (11 ^ 4) ^ 2 ≡ 4 ^ 2 [MOD 41] := Nat.ModEq.pow 2 h4
+    have h8b : 4 ^ 2 ≡ 16 [MOD 41] := by
+      rw [Nat.ModEq]
+      norm_num
+    have h8c : 11 ^ 8 = (11 ^ 4) ^ 2 := by rw [← pow_mul]
+    rw [h8c]
+    exact Nat.ModEq.trans h8a h8b
+  have h16 : 11 ^ 16 ≡ 10 [MOD 41] := by
+    have h16a : (11 ^ 8) ^ 2 ≡ 16 ^ 2 [MOD 41] := Nat.ModEq.pow 2 h8
+    have h16b : 16 ^ 2 ≡ 10 [MOD 41] := by
+      rw [Nat.ModEq]
+      norm_num
+    have h16c : 11 ^ 16 = (11 ^ 8) ^ 2 := by rw [← pow_mul]
+    rw [h16c]
+    exact Nat.ModEq.trans h16a h16b
+  have h32 : 11 ^ 32 ≡ 18 [MOD 41] := by
+    have h32a : (11 ^ 16) ^ 2 ≡ 10 ^ 2 [MOD 41] := Nat.ModEq.pow 2 h16
+    have h32b : 10 ^ 2 ≡ 18 [MOD 41] := by
+      rw [Nat.ModEq]
+      norm_num
+    have h32c : 11 ^ 32 = (11 ^ 16) ^ 2 := by rw [← pow_mul]
+    rw [h32c]
+    exact Nat.ModEq.trans h32a h32b
+  have h40 : 11 ^ 40 ≡ 1 [MOD 41] := by
+    have h40a : 11 ^ 32 * 11 ^ 8 ≡ 18 * 16 [MOD 41] := Nat.ModEq.mul h32 h8
+    have h40b : 18 * 16 ≡ 1 [MOD 41] := by
+      rw [Nat.ModEq]
+      norm_num
+    have h40c : 11 ^ 40 = 11 ^ 32 * 11 ^ 8 := by rw [← pow_add]
+    rw [h40c]
+    exact Nat.ModEq.trans h40a h40b
   have h41 : 11 ^ 41 ≡ 11 [MOD 41] := by
-    have h1 : 11 ^ 2 ≡ 39 [MOD 41] := by decide
-    have h2 : 11 ^ 4 ≡ 4 [MOD 41] := by
-      calc 11 ^ 4 = (11 ^ 2) ^ 2 := by rw [← pow_mul]
-        _ ≡ 39 ^ 2 [MOD 41] := h1.pow 2
-        _ ≡ 4 [MOD 41] := by decide
-    have h3 : 11 ^ 8 ≡ 16 [MOD 41] := by
-      calc 11 ^ 8 = (11 ^ 4) ^ 2 := by rw [← pow_mul]
-        _ ≡ 4 ^ 2 [MOD 41] := h2.pow 2
-        _ ≡ 16 [MOD 41] := by decide
-    have h4 : 11 ^ 16 ≡ 10 [MOD 41] := by
-      calc 11 ^ 16 = (11 ^ 8) ^ 2 := by rw [← pow_mul]
-        _ ≡ 16 ^ 2 [MOD 41] := h3.pow 2
-        _ ≡ 10 [MOD 41] := by decide
-    have h5 : 11 ^ 32 ≡ 18 [MOD 41] := by
-      calc 11 ^ 32 = (11 ^ 16) ^ 2 := by rw [← pow_mul]
-        _ ≡ 10 ^ 2 [MOD 41] := h4.pow 2
-        _ ≡ 18 [MOD 41] := by decide
-    have h6 : 11 ^ 40 ≡ 1 [MOD 41] := by
-      calc 11 ^ 40 = 11 ^ 32 * 11 ^ 8 := by rw [← pow_add]
-        _ ≡ 18 * 16 [MOD 41] := h5.mul h3
-        _ ≡ 1 [MOD 41] := by decide
-    calc 11 ^ 41 = 11 ^ 40 * 11 := by rw [pow_succ]
-      _ ≡ 1 * 11 [MOD 41] := h6.mul_right 11
-      _ = 11 := by rw [one_mul]
+    have h41a : 11 ^ 40 * 11 ≡ 1 * 11 [MOD 41] := Nat.ModEq.mul h40 (Nat.ModEq.refl 11)
+    have h41b : 11 ^ 41 = 11 ^ 40 * 11 := pow_succ 11 40
+    rw [h41b]
+    simpa using h41a
+
+  -- Step 2: Show 11 ^ 41 ≡ 11 [MOD 11] since 11 ≡ 0 [MOD 11]
+  have h11_zero : 11 ≡ 0 [MOD 11] := by
+    rw [Nat.ModEq]
+    norm_num
   have h11 : 11 ^ 41 ≡ 11 [MOD 11] := by
-    have ha : 11 ^ 41 ≡ 0 [MOD 11] := by
-      rw [Nat.modEq_zero_iff_dvd, pow_succ]
-      exact dvd_mul_left 11 (11 ^ 40)
-    have hb : 11 ≡ 0 [MOD 11] := by
-      rw [Nat.modEq_zero_iff_dvd]
-      exact dvd_refl 11
-    exact ha.trans hb.symm
+    have h11_pow : 11 ^ 41 ≡ 0 ^ 41 [MOD 11] := Nat.ModEq.pow 41 h11_zero
+    have h0 : 0 ^ 41 = 0 := by norm_num
+    rw [h0] at h11_pow
+    exact Nat.ModEq.trans h11_pow (Nat.ModEq.symm h11_zero)
+
+  -- Step 3: Combine congruences modulo 41 and 11 since gcd(41, 11) = 1 and 41 * 11 = 451
+  have hcop : Nat.Coprime 41 11 := by norm_num
   have h451 : 11 ^ 41 ≡ 11 [MOD 451] := by
-    have hcop : Nat.Coprime 41 11 := by decide
-    exact (Nat.modEq_and_modEq_iff_modEq_mul hcop).mp ⟨h41, h11⟩
+    have hmul : 11 ^ 41 ≡ 11 [MOD 41 * 11] :=
+      (Nat.modEq_and_modEq_iff_modEq_mul hcop).mp ⟨h41, h11⟩
+    have h451_eq : 41 * 11 = 451 := by norm_num
+    rw [h451_eq] at hmul
+    exact hmul
+
   exact ⟨h451, h41, h11⟩
