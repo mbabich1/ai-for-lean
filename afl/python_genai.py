@@ -4,14 +4,17 @@ from dotenv import load_dotenv
 import os
 from args import parse_cmd_args
 
-GEMINAI_MODEL = "geminai-3.5-flash"
+GEMINI_MODEL = "gemini-3.5-flash"
 
 def prompt_with_lean(client):
     path, n, c = parse_cmd_args()
-    print(f'{path} {n} {c}')
-    problem_subprompt = load_data.load_rows_into_subprompt(path, n, c)
+    if c != 1:
+        raise ValueError('Only one item is supported here for now.')
+    # print(f'{path} {n} {c}')
+    problem_subprompt = load_data.load_row_as_subprompt(path, n)
+    print(problem_subprompt)
     interaction = client.interactions.create(
-        model=GEMINAI_MODEL,
+        model=GEMINI_MODEL,
         input=problem_subprompt
     )
     print(interaction.output_text)
@@ -19,16 +22,19 @@ def prompt_with_lean(client):
 def prompt_k_shot(client):
     problem_subprompt = load_data.main()
     interaction = client.interactions.create(
-            model=GEMINAI_MODEL,
+            model=GEMINI_MODEL,
             input=problem_subprompt
         )
     print(interaction.output_text)
 
-if __name__ == "__main__":
-    # getting geminai api key
+def get_gemini_api_key():
     load_dotenv()
-    client = genai.Client(api_key=os.environ["GEMINAI_API_KEY"])
+    return genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+
+if __name__ == "__main__":
+    # getting gemini api key
+    client = get_gemini_api_key()
 
     # lean problem prompt and k shot prompting
     prompt_with_lean(client)
-    prompt_k_shot(client)
+    # prompt_k_shot(client)
