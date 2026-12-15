@@ -7,5 +7,6 @@ import AiForLean.Sqrt2FirstTry
 import AiForLean.Gemini6
 import AiForLean.Gemini7
 import AiForLean.Gemini11
+import AiForLean.Gemini16
 -- import AiForLean.Gemini42
 -- import AiForLean.Gemini100
