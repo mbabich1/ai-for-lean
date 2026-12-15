@@ -10,5 +10,6 @@ import AiForLean.Gemini11
 -- import AiForLean.Gemini16
 import AiForLean.Gemini20
 import AiForLean.Gemini25
+import AiForLean.Gemini35
 -- import AiForLean.Gemini42
 -- import AiForLean.Gemini100
