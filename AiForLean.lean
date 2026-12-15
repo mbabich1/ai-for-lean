@@ -5,6 +5,7 @@ import AiForLean.Basic
 import AiForLean.Sqrt2FirstTry
 import AiForLean.Gemini1
 import AiForLean.Gemini2
+import AiForLean.Gemini3
 -- import AiForLean.Gemini4
 import AiForLean.Gemini6
 -- import AiForLean.Gemini7 -- successful but conflicts with 6?
@@ -20,6 +21,8 @@ import AiForLean.Gemini60
 import AiForLean.Gemini80
 -- import AiForLean.Gemini90
 -- import AiForLean.Gemini100
+-- import AiForLean.Gemini110
+import AiForLean.Gemini120
 -- import AiForLean.Gemini128
 import AiForLean.Gemini256
 import AiForLean.Gemini512
