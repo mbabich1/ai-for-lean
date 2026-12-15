@@ -5,7 +5,7 @@ open BigOperators Real Nat Topology Rat
 
 /--
 Command:
-python afl/load_data.py lean.jsonl -n 16 -p main_prompt.md
+python afl/load_data.py lean.jsonl -n 20 -p main_prompt.md
 -/
 
 def Composite (n : Nat) : Prop :=
