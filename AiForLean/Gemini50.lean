@@ -4,6 +4,11 @@ set_option maxHeartbeats 0
 open BigOperators Real Nat Topology Rat
 open Nat
 
+/--
+Command:
+python afl/load_data.py lean.jsonl -n 50 -p main_prompt.md
+-/
+
 theorem problem_284239 (a b c : Nat) :
   Nat.gcd (c * a) (c * b) = c * Nat.gcd a b := by
   by_cases hc : c = 0
