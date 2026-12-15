@@ -3,6 +3,7 @@
 import AiForLean.Basic
 -- -- import AiForLean.Pyth
 import AiForLean.Sqrt2FirstTry
+import AiForLean.Gemini1
 -- import AiForLean.Gemini4
 import AiForLean.Gemini6
 -- import AiForLean.Gemini7 -- successful but conflicts with 6?
