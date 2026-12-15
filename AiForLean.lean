@@ -28,6 +28,7 @@ import AiForLean.Gemini65536
 import AiForLean.Gemini131072
 import AiForLean.Gemini262144
 -- import AiForLean.Gemini524288
-import AiForLean.Gemini1048576
+-- import AiForLean.Gemini1048576 -- successful but conflicts with 12288
 -- import AiForLean.Gemini3072
 -- import AiForLean.Gemini6144
+import AiForLean.Gemini12288
