@@ -34,6 +34,7 @@ import AiForLean.Gemini200
 -- import AiForLean.Gemini210
 import AiForLean.Gemini220
 import AiForLean.Gemini230
+-- import AiForLean.Gemini240
 import AiForLean.Gemini256
 import AiForLean.Gemini512
 -- import AiForLean.Gemini1024
