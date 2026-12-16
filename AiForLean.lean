@@ -8,7 +8,7 @@ import AiForLean.Gemini2
 -- import AiForLean.Gemini3
 -- import AiForLean.Gemini4
 import AiForLean.Gemini6
--- import AiForLean.Gemini7 -- successful but conflicts with 6?
+-- import AiForLean.Gemini7 -- successful but conflicts with 6
 import AiForLean.Gemini11
 -- import AiForLean.Gemini16
 import AiForLean.Gemini20
@@ -27,7 +27,7 @@ import AiForLean.Gemini120
 import AiForLean.Gemini130
 -- import AiForLean.Gemini140
 import AiForLean.Gemini160
-import AiForLean.Gemini256
+-- import AiForLean.Gemini256 -- successful but conflicts with 927705
 import AiForLean.Gemini512
 -- import AiForLean.Gemini1024
 import AiForLean.Gemini2048
@@ -74,3 +74,4 @@ import AiForLean.Gemini722440
 import AiForLean.Gemini135904
 import AiForLean.Gemini23671
 import AiForLean.Gemini236799
+import AiForLean.Gemini927705
