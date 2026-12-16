@@ -1,66 +1,67 @@
 -- Note: commented out lines means the program fails
 
-import AiForLean.Basic
--- -- import AiForLean.Pyth
-import AiForLean.Sqrt2FirstTry
-import AiForLean.Gemini1
-import AiForLean.Gemini2
--- import AiForLean.Gemini3
--- import AiForLean.Gemini4
-import AiForLean.Gemini6
--- import AiForLean.Gemini7 -- successful but conflicts with 6?
-import AiForLean.Gemini11
--- import AiForLean.Gemini16
-import AiForLean.Gemini20
-import AiForLean.Gemini25
-import AiForLean.Gemini35
--- import AiForLean.Gemini42
-import AiForLean.Gemini50
-import AiForLean.Gemini60
--- import AiForLean.Gemini70
-import AiForLean.Gemini80
--- import AiForLean.Gemini90
--- import AiForLean.Gemini100
--- import AiForLean.Gemini110
-import AiForLean.Gemini120
--- import AiForLean.Gemini128
-import AiForLean.Gemini130
--- import AiForLean.Gemini140
-import AiForLean.Gemini160
-import AiForLean.Gemini256
-import AiForLean.Gemini512
--- import AiForLean.Gemini1024
-import AiForLean.Gemini2048
-import AiForLean.Gemini4096
-import AiForLean.Gemini8192
-import AiForLean.Gemini16384
--- import AiForLean.Gemini32768
-import AiForLean.Gemini65536
-import AiForLean.Gemini131072
-import AiForLean.Gemini262144
--- import AiForLean.Gemini524288
--- import AiForLean.Gemini1048576 -- successful but conflicts with 12288
--- import AiForLean.Gemini3072
--- import AiForLean.Gemini6144
-import AiForLean.Gemini12288
--- import AiForLean.Gemini24576
-import AiForLean.Gemini49152
--- import AiForLean.Gemini98304
-import AiForLean.Gemini196608
-import AiForLean.Gemini393216
-import AiForLean.Gemini786432
-import AiForLean.Gemini66534
-import AiForLean.Gemini577975
--- import AiForLean.Gemini663790 -- only had problem statement
--- import AiForLean.Gemini448398
--- import AiForLean.Gemini180538
--- import AiForLean.Gemini138258
-import AiForLean.Gemini109891
--- import AiForLean.Gemini420524
--- import AiForLean.Gemini234527
--- import AiForLean.Gemini686163
-import AiForLean.Gemini567299
--- import AiForLean.Gemini205696
-import AiForLean.Gemini157657
--- import AiForLean.Gemini988280
-import AiForLean.Gemini657952
+-- import AiForLean.Basic
+-- -- -- import AiForLean.Pyth
+-- import AiForLean.Sqrt2FirstTry
+-- import AiForLean.Gemini1
+-- import AiForLean.Gemini2
+-- -- import AiForLean.Gemini3
+-- -- import AiForLean.Gemini4
+-- import AiForLean.Gemini6
+-- -- import AiForLean.Gemini7 -- successful but conflicts with 6?
+-- import AiForLean.Gemini11
+-- -- import AiForLean.Gemini16
+-- import AiForLean.Gemini20
+-- import AiForLean.Gemini25
+-- import AiForLean.Gemini35
+-- -- import AiForLean.Gemini42
+-- import AiForLean.Gemini50
+-- import AiForLean.Gemini60
+-- -- import AiForLean.Gemini70
+-- import AiForLean.Gemini80
+-- -- import AiForLean.Gemini90
+-- -- import AiForLean.Gemini100
+-- -- import AiForLean.Gemini110
+-- import AiForLean.Gemini120
+-- -- import AiForLean.Gemini128
+-- import AiForLean.Gemini130
+-- -- import AiForLean.Gemini140
+-- import AiForLean.Gemini160
+import AiForLean.Gemini170
+-- import AiForLean.Gemini256
+-- import AiForLean.Gemini512
+-- -- import AiForLean.Gemini1024
+-- import AiForLean.Gemini2048
+-- import AiForLean.Gemini4096
+-- import AiForLean.Gemini8192
+-- import AiForLean.Gemini16384
+-- -- import AiForLean.Gemini32768
+-- import AiForLean.Gemini65536
+-- import AiForLean.Gemini131072
+-- import AiForLean.Gemini262144
+-- -- import AiForLean.Gemini524288
+-- -- import AiForLean.Gemini1048576 -- successful but conflicts with 12288
+-- -- import AiForLean.Gemini3072
+-- -- import AiForLean.Gemini6144
+-- import AiForLean.Gemini12288
+-- -- import AiForLean.Gemini24576
+-- import AiForLean.Gemini49152
+-- -- import AiForLean.Gemini98304
+-- import AiForLean.Gemini196608
+-- import AiForLean.Gemini393216
+-- import AiForLean.Gemini786432
+-- import AiForLean.Gemini66534
+-- import AiForLean.Gemini577975
+-- -- import AiForLean.Gemini663790 -- only had problem statement
+-- -- import AiForLean.Gemini448398
+-- -- import AiForLean.Gemini180538
+-- -- import AiForLean.Gemini138258
+-- import AiForLean.Gemini109891
+-- -- import AiForLean.Gemini420524
+-- -- import AiForLean.Gemini234527
+-- -- import AiForLean.Gemini686163
+-- import AiForLean.Gemini567299
+-- -- import AiForLean.Gemini205696
+-- import AiForLean.Gemini157657
+-- -- import AiForLean.Gemini988280
+-- import AiForLean.Gemini657952
