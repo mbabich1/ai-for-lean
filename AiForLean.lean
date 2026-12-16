@@ -69,3 +69,5 @@ import AiForLean.Gemini813118
 import AiForLean.Gemini401266
 import AiForLean.Gemini501256
 -- import AiForLean.Gemini81246
+import AiForLean.Gemini722440
+-- import AiForLean.Gemini810433
