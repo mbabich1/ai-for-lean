@@ -77,3 +77,6 @@ import AiForLean.Gemini23671
 import AiForLean.Gemini236799
 import AiForLean.Gemini927705
 import AiForLean.Gemini321600
+import AiForLean.Gemini765438
+import AiForLean.Gemini120651
+import AiForLean.Gemini726754
