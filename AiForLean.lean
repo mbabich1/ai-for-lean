@@ -8,7 +8,7 @@ import AiForLean.Gemini2
 -- import AiForLean.Gemini3
 -- import AiForLean.Gemini4
 import AiForLean.Gemini6
--- import AiForLean.Gemini7 -- successful but conflicts with 6?
+-- import AiForLean.Gemini7 -- successful but conflicts with 6
 import AiForLean.Gemini11
 -- import AiForLean.Gemini16
 import AiForLean.Gemini20
@@ -66,3 +66,20 @@ import AiForLean.Gemini567299
 import AiForLean.Gemini157657
 -- import AiForLean.Gemini988280
 import AiForLean.Gemini657952
+import AiForLean.Gemini813118
+-- import AiForLean.Gemini689618
+import AiForLean.Gemini401266
+import AiForLean.Gemini501256
+-- import AiForLean.Gemini81246
+import AiForLean.Gemini722440
+-- import AiForLean.Gemini810433
+import AiForLean.Gemini135904
+import AiForLean.Gemini23671
+import AiForLean.Gemini236799
+import AiForLean.Gemini927705
+import AiForLean.Gemini321600
+import AiForLean.Gemini765438
+import AiForLean.Gemini120651
+import AiForLean.Gemini726754
+import AiForLean.Gemini296088
+import AiForLean.Gemini860919
