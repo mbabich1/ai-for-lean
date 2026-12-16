@@ -27,12 +27,8 @@ import AiForLean.Gemini120
 import AiForLean.Gemini130
 -- import AiForLean.Gemini140
 import AiForLean.Gemini160
-<<<<<<< HEAD
--- import AiForLean.Gemini256 -- successful but conflicts with 927705
-=======
 -- import AiForLean.Gemini170
-import AiForLean.Gemini256
->>>>>>> f64da42099f4a9a4bd2b1fd5fdd3538d0930e628
+-- import AiForLean.Gemini256 -- successful but conflicts with 927705
 import AiForLean.Gemini512
 -- import AiForLean.Gemini1024
 import AiForLean.Gemini2048
@@ -69,7 +65,6 @@ import AiForLean.Gemini567299
 import AiForLean.Gemini157657
 -- import AiForLean.Gemini988280
 import AiForLean.Gemini657952
-<<<<<<< HEAD
 import AiForLean.Gemini813118
 -- import AiForLean.Gemini689618
 import AiForLean.Gemini401266
@@ -81,5 +76,3 @@ import AiForLean.Gemini135904
 import AiForLean.Gemini23671
 import AiForLean.Gemini236799
 import AiForLean.Gemini927705
-=======
->>>>>>> f64da42099f4a9a4bd2b1fd5fdd3538d0930e628
