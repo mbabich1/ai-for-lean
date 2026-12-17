@@ -64,6 +64,13 @@ We encountered several interesting cases in our data.
 - Gemini repaired the prompted code in 65536, which passed. It is
   unclear if Gemini was correct or cheating as we lack the specialist
   knowledge to judge its course of action.
+- The rather lengthy problem code in 710865 required *significant*
+  repair rather than just replacing a "sorry". It was able to repair
+  it as described in the comment for that problem. Despite being one
+  of the longer proofs at 171 lines, the generated proof was able to
+  successfully compile, which is extremely impressive. However, again,
+  it is beyond our ability to tell if it cheated in the redefinition
+  to ensure a simpler problem that passes.
 - Gemini decided, explaining in the comments, to prove the negation of
   the dataset's problem in: 240 (S), 250 (F), 196608 (S). It's unclear
   if the dataset was mistaken or if it contains trick questions, but
