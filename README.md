@@ -48,3 +48,6 @@ numbers because we did not need a programmatic solution because
 running things through the chat interface was *slow*.
 
 **A discussion of the results is located in [results.md](results.md)**
+
+**A lengthy discussion of what we did is located in
+[methodology.md](methodology.md)**

@@ -13,7 +13,14 @@ system and successfully compiling a program. This was not mentioned in
 the paper as it was not relevant to the results other than the fact
 that we had a basic understanding of Lean code so we could read and
 attempt to debug what was going on in both the dataset and generated
-Lean code.
+Lean code. As the scope of this course is AI, rather than proof
+assistant software, we admit only basic knowledge in the programming
+language involved, which means that some of the alleged successes
+could be trickery on the part of Gemini, particularly in the
+unusual/interesting proofs that we note in our results. We also have
+no control over the dataset, which may have had flaws or intentional
+trick questions, particularly in the problems that Gemini decided were
+not properly stated.
 
 First, we needed to explore what was actually doable in the scope of
 the project's time and budget constraints. As a demonstration of these
@@ -55,6 +62,18 @@ GB is too large to fit into memory on most machines.
 
 ### The main experiment
 
+We used the [Nvidia
+Nemotron-Math-Proofs-v1](https://huggingface.co/datasets/nvidia/Nemotron-Math-Proofs-v1)
+dataset from Hugging Face. This is an extremely large dataset. Hugging
+Face says that it is 29.5 GB, but locally it appears as 27.5 GB.
+Hugging Face estimates it at 926,573 rows, but a local `wc -l` on the
+newline-separated "JSON L" file says that `lean.jsonl` contains
+`1376663` entries. As the Gemini API usage wasn't going to work and
+the process did involve some manual work to look at the results and
+attempt a compilation, there was absolutely no way to cover a
+substantial amount of the dataset in the time and budget limitations
+of the project.
+
 From this point onward, we focused on one prompt, with one problem at
 a time, and used pasting into the chat interface and retrieving a file
 from that chat interface. This prompt, which needs to run inside of
@@ -67,7 +86,10 @@ python afl/load_data.py lean.jsonl -n 697361 -p main_prompt.md
 The number above was the last number, randomly selected, which we used
 to reach 100 generated proofs.
 
-This generates a proof statement. The above produces the following:
+This generates a proof statement. The above produces the following,
+except without the backslashes before the formatting around lean code
+block, which had to be inserted because this explanation is itself
+inside of a markdown file:
 
 ```
 Generate one Lean 4 program that proves the problem with the problem statement provided below. If possible, do not directly use a rule available that proves it in one line or in some other trivial way because this is a test of the ability to reason mathematically. Replace sorry with the generated Lean program. Put all of your output inside of the Lean 4 markdown block instead of having prose commentary outside of the code.
@@ -125,3 +147,19 @@ but that never happened.
 The entire experiment can be reproduced by going through the import
 list in [AiForLean.lean](AiForLean.lean) in order, just replacing the
 number after the `-n` in the python script that we provided.
+
+We only used random numbers (with random numbers obtained via the
+[random.org](random.org) random number generator) for the final 43
+proofs in the file. If we were to run it again, we would likely use
+random numbers for the entire thing, but we began this portion of the
+experiment through an exploratory process like in the first section,
+but we were limited by the incredibly slow, and rate limited, nature
+of interacting with Gemini and hence could only produce 100 generated
+proofs in the time required. However, we did learn from the initial
+nonrandom selection because we figured out some issues in the dataset
+through nonrandom exploration, such as it being a semi-supervised
+dataset with some labeled data (existing machine generated proofs),
+with repeated data entries in consecutive rows when multiple different
+labels (existing machine generated proofs) existed for that problem
+statement. This means that the main issue is simply not having enough
+time to cover the substantial dataset that we had discovered.
