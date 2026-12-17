@@ -43,4 +43,8 @@ python afl/load_data.py lean.jsonl -n 1234 -p prompt.md
 
 Replace "prompt.md" with whichever prompt you are using and 1234 with
 whichever number proof you want to provide, ideally from a random
-list.
+list. We wound up using [random.org](https://random.org/) for random
+numbers because we did not need a programmatic solution because
+running things through the chat interface was *slow*.
+
+**A discussion of the results is located in [results.md](results.md)**
