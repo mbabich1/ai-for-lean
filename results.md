@@ -1,0 +1,84 @@
+## Results
+
+Some failures were one-line simple errors. Some seemed more
+fundamental. It's impossible to tell the severity of the mistake
+without attempting to repair them. All failures likely could have been
+fixed with an agentic loop unless the problem from the dataset was
+malformed because Lean has an incredible amount of detail in its
+errors and warnings. Most warnings were disabled in the shipped
+version of this repository to reduce noise as they are style, etc.,
+issues that do not affect the validity of the proofs and we are
+testing the mathematical ability, not the code formatting ability, of
+LLMs.
+
+### Lean Compilation Status
+
+Failures (33): 4 16 42 70 90 100 110 128 140 170 190 210 250 290 1024
+3072 6144 24576 32768 81246 98304 138258 180538 205696 234527 420524
+448398 524288 663790 686163 689618 810433 988280
+
+Successes (56): 1 2 3 6 7 11 20 25 35 50 60 80 120 130 160 180 200 220
+230 240 256 270 512 2048 4096 8192 12288 16384 23671 49152 65536 66534
+109891 120651 131072 135904 157657 196608 236799 262144 296088 321600
+393216 401266 501256 567299 577975 657952 722440 726754 765438 786432
+813118 860919 927705 1048576
+
+### Dataset Lean Bugs
+
+There were some issues in the dataset, either because some of it was
+machine generated and insufficiently checked or because Lean has
+removed some deprecated functionality in the past year since the
+dataset was created or both. These were trivial fixes and should not
+alter the outcome of the experiment. (There are *many* deprecation
+warnings that could cause similar problems in the future.)
+
+Problems with the dataset's code (not the LLM's!) that required
+commenting out one or two bad lines to either compile or fail in
+Gemini's code portion (16): 2 3 11 128 180 200 210 290 1024 16384
+138258 686163 810433 157657 401266 501256
+
+By contrast, 135904 required *inserting* a keyword ("noncomputable")
+in the dataset's code to compile. This was done following the
+instructions of the error.
+
+### Interesting cases
+
+We encountered several interesting cases in our data.
+
+- Gemini attempted to repair the prompted code of problems 81246,
+  205696, and 448398, but those didn't compile. As we didn't write the
+  dataset, it is unknown whether Gemini was making mistakes there or
+  if the dataset was wrong. These were all announced in comments,
+  following our prompt's instructions.
+- Gemini repaired the prompted code in 65536, which passed. It is
+  unclear if Gemini was correct or cheating as we lack the specialist
+  knowledge to judge its course of action.
+- Gemini decided, explaining in the comments, to prove the negation of
+  the dataset's problem in: 240 (S), 250 (F), 196608 (S). It's unclear
+  if the dataset was mistaken or if it contains trick questions, but
+  two of the three seem to have worked.
+- 663790 (F) only had a problem statement instead of including code.
+  We tried it, anyway, and Gemini could not solve it given our
+  one-shot criteria.
+
+## Notes for follow up
+
+The trivial malformed code in the dataset likely could be detected and
+corrected automatically in most cases as they generally just involved
+commenting out imports that were broken. Imports, which are a separate
+column in the dataset, don't need to be included at all, but in our
+test run, Gemini tended to miss imports when asked to generate Lean 4
+so avoiding imports is an imperfect solution.
+
+A program could be written to make sure that Gemini did not alter the
+dataset part of the code without commenting, where commenting is done
+when it commented that it decided to prove the opposite of the
+problem, etc. The small amount of proofs meant that we were slowly
+reading them to make sure that they seemed reasonable, although we are
+more familiar with Lean code than the mathematics being expressed and
+Gemini might have been able to trick us.
+
+As this is a public dataset, it's possible that Gemini was
+specifically optimized to perform on this as a benchmark. Even if it
+was, the success rate was not so particularly high as to make this a
+useless benchmark.
