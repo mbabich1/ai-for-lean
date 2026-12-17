@@ -1,11 +1,6 @@
 import polars as pl
 from args import parse_cmd_args
 
-# TODO: take a list of indices, .shuffle(seed=1234) them, take the head of the
-# list (say 500), and then sort them to sample from the proofs? or some other
-# way of obtaining a shuffled range of proofs in a way where the proofs
-# selected are reproducible.
-
 def create_problem_subprompt(df, i):
     return f"---\n\nThe problem statement is as follows:\n\n"\
            f"{df['problem'][i]}\n\n"\
@@ -56,8 +51,6 @@ def load_main_prompt(prompt_path):
     with open(prompt_path, 'r') as file:
         return file.read()
 
-# TODO: The full prompts and the k-shot examples (1 or 3 already-verified
-# proofs# distinct from the selected proofs); they might belong in another file
 def main():
     """
     The direct command line entry point to this file.
