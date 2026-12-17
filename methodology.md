@@ -120,6 +120,22 @@ theorem problem_532158 {V : Type*} [Fintype V] (G : SimpleGraph V)
 \```
 ```
 
+We noticed from earlier test runs that if we did not specify "Lean 4",
+then Gemini could get confused and consider that the problem code
+might be using Lean 3. We also told the LLM to avoid trivial solutions
+if possible because Gemini had admitted to taking technically valid
+trivial answers, such as providing 0, which we did not think was the
+intent of the dataset's problems. Finally, we told the LLM to specify
+any commentary inside of a Lean Markdown block within its chat
+response, but the end result was that the chat interface generated
+Lean files in the response instead of a markdown chat response with a
+Lean code block. We chose not to update the prompt for consistency
+even though we wound up producing Lean files instead of a
+Markdown-formatted response. Gemini still understood our instructions
+and sometimes left comments inside of the code, but far fewer than
+expected except when it encountered unusual problems, as we go into in
+the [results.md](results.md) file.
+
 At this point, it can be pasted into the Gemini chat interface, with
 "Neon Medium" selected as the model, and the resulting file is saved
 into [AiForLean/Gemini697361.lean](AiForLean/Gemini697361.lean).
@@ -130,6 +146,16 @@ success/failure outcome than our measured outcome. As we had a very
 large dataset to cover and barely had the time to scratch the surface
 of this dataset, running the same proof repeatedly, perhaps with
 different prompts, was not part of the scope of our experiment.
+
+Rate limits were reached, even via the non-API-driven chat interface.
+Sometimes instead of being rate limited, we were automatically
+downgraded from "Neon Medium" to some other setting, such as ordinary
+"Neon", "Hydrogen Hard", or "Auto". Sometimes this downgrading was
+announced and sometimes it was not. Either way, it has hard to notice
+and the downgraded model persists, which might have impacted several
+consecutive runs before it was corrected. It does not seem to have had
+any impact on the quality of the results, but there is insufficient
+data to compare the performance of Neon and Hydrogen.
 
 If the newly added proof fails, then there is a Lean compilation
 failure. If there is a Lean compilation failure, then the proof is
@@ -143,6 +169,29 @@ commenting out a line, because we were evaluating Gemini and not the
 dataset. If a trivial repair could not be made to the Lean code prompt
 that the dataset provided us, we would have had to throw out that run,
 but that never happened.
+
+Note that unless your Lean setup downloads precompiled files for
+Mathlib, the first run can take an hour even though subsequent runs
+are less than a minute. All instructions online to configure Lean
+assume VS Code as the editor, but one of us was able to use [emacs
+with the nael mode](https://codeberg.org/mekeor/nael). The
+installation instructions for Lean are
+[here](https://lean-lang.org/install/) and [manual instructions are
+here](https://lean-lang.org/install/manual/). Our configuration turned
+off warnings because the Lean compiler is extremely pedantic on
+formatting and other small code quality issues and we are testing the
+ability to write valid proofs in one try rather than the ability to
+correct style issues. A few warnings could not be suppressed because
+each had their own flag to disable.
+
+As mentioned earlier, the files as presented in this repo should
+successfully compile because we commented out the ones that failed. It
+was not obvious how to modify the automatically generated Lean project
+skeleton to support multiple different projects in one git repository
+so we did not have the time to create a separate project consisting of
+everything that fails. You can individually uncomment the failing
+files to confirm that they fail. It's possible that some of those are
+somehow valid in earlier versions of Lean.
 
 The entire experiment can be reproduced by going through the import
 list in [AiForLean.lean](AiForLean.lean) in order, just replacing the
