@@ -43,6 +43,27 @@ to select 100 proofs from a data set of over a million in size.
 710865 722440 726754 753312 765438 776835 786432 813118 860919 874721
 927705 997074 1048576
 
+### A Basic Analysis of Success Types
+
+![A bar graph of programs grouped by lines of code and success/failure
+state, with details explained in prose below.](Figure_1.png)
+
+As we have no control over the dataset, we are not sure the intended
+difficulty of each problem in the dataset. It was also too difficult
+to measure the highly variable time taken for Gemini to solve the
+problem and some of the stalls were almost certainly rate limiting
+rather than Gemini taking more time to solve the problem. Hence, we
+are forced to use lines of code in the final generated Lean proof as a
+very imperfect proxy of the difficulty of the problem.
+
+As can be seen, most files were under 100 lines. when in the 0-49 line
+range, the success rate was better than 2:1, while in the 50-99 line
+range, the success rate was closer to even, but still with more
+successes than failures. Above 100 lines, there is insufficient data
+to conclude much, but some surprisingly large proofs still managed to
+have absolutely no errors, with the bucket of the largest line count
+(300-349) being a 50/50 split of success/failure.
+
 ### Dataset Lean Bugs
 
 There were some issues in the dataset, either because some of it was
