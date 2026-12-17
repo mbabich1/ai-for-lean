@@ -64,6 +64,9 @@ We encountered several interesting cases in our data.
 - Gemini repaired the prompted code in 65536, which passed. It is
   unclear if Gemini was correct or cheating as we lack the specialist
   knowledge to judge its course of action.
+- Gemini attempted another significant repair of the prompted code
+  in 118295. This was a very large proof for our results at 355 lines
+  and, unsurprisingly, it did not compile.
 - The rather lengthy problem code in 710865 required *significant*
   repair rather than just replacing a "sorry". It was able to repair
   it as described in the comment for that problem. Despite being one
