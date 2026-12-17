@@ -8,8 +8,11 @@ Command:
 python afl/load_data.py lean.jsonl -n 3 -p main_prompt.md
 --/
 
-universe u v w
-namespace Problem546038
+-- Human note: problems in daataaet commented out because the
+-- generated code is being tested
+
+-- universe u v w
+-- namespace Problem546038
 class MyDivisionRing (K : Type u) : Prop where
   dummy : True
 class MyAddCommGroup (V : Type v) : Prop where
