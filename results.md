@@ -13,15 +13,17 @@ LLMs.
 
 ### Lean Compilation Status
 
-**Failures (33)**: 4 16 42 70 90 100 110 128 140 170 190 210 250 290
-1024 3072 6144 24576 32768 81246 98304 138258 180538 205696 234527
-420524 448398 524288 663790 686163 689618 810433 988280
+**Failures (36)**: 4 16 42 70 90 100 110 128 140 170 190 210 250 290
+1024 3072 6144 24576 32768 81246 98304 138258 180538 118295 205696
+234527 371628 420524 448398 524288 663790 686163 689618 810433 818177
+988280
 
-**Successes (56)**: 1 2 3 6 7 11 20 25 35 50 60 80 120 130 160 180 200
-220 230 240 256 270 512 2048 4096 8192 12288 16384 23671 49152 65536
-66534 109891 120651 131072 135904 157657 196608 236799 262144 296088
-321600 393216 401266 501256 567299 577975 657952 722440 726754 765438
-786432 813118 860919 927705 1048576
+**Successes (64)**: 1 2 3 6 7 11 20 25 35 50 60 80 120 130 160 180 200
+220 230 240 256 270 512 2048 4096 8192 12288 16384 23671 49152 56716
+65536 66534 109891 120651 131072 135904 157657 196608 225378 236799
+262144 296088 321600 393216 401266 501256 567299 577975 657952 697361
+710865 722440 726754 753312 765438 776835 786432 813118 860919 874721
+927705 997074 1048576
 
 ### Dataset Lean Bugs
 
@@ -75,9 +77,13 @@ We encountered several interesting cases in our data.
   it is beyond our ability to tell if it cheated in the redefinition
   to ensure a simpler problem that passes.
 - Gemini decided, explaining in the comments, to prove the negation of
-  the dataset's problem in: 240 (S), 250 (F), 196608 (S). It's unclear
-  if the dataset was mistaken or if it contains trick questions, but
-  two of the three seem to have worked.
+  the dataset's problem in: 240 (S), 250 (F), 196608 (S), 697361 (S).
+  It's unclear if the dataset was mistaken or if it contains trick
+  questions, but three of the four seem to have worked. It's, again,
+  possible that Gemini's restatement of the problem to prove the
+  opposite involves cheating somewhere because it's much harder to be
+  sure about the veracity of these statements when Gemini decides to
+  do something more advanced than prompted.
 - 371628 (F) was similar to the above, where it provided a
   counterexample, while also being similar to the first category,
   where it attempted to significantly repair the prompted code.
