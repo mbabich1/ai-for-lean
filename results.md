@@ -75,6 +75,11 @@ We encountered several interesting cases in our data.
   the dataset's problem in: 240 (S), 250 (F), 196608 (S). It's unclear
   if the dataset was mistaken or if it contains trick questions, but
   two of the three seem to have worked.
+- 371628 (F) was similar to the above, where it provided a
+  counterexample, while also being similar to the first category,
+  where it attempted to significantly repair the prompted code.
+  However, it failed to compile in the provided form despite the code
+  appearing to be incredibly impressive.
 - 663790 (F) only had a problem statement instead of including code.
   We tried it, anyway, and Gemini could not solve it given our
   one-shot criteria.
