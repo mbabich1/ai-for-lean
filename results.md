@@ -11,6 +11,10 @@ issues that do not affect the validity of the proofs and we are
 testing the mathematical ability, not the code formatting ability, of
 LLMs.
 
+Note that we decided to stop at 100 runs (a several day effort) so
+every total below is also the percentage (e.g. 17 is also 17%). This
+was an intentionally convenient stopping point.
+
 ### Lean Compilation Status
 
 **Failures (36)**: 4 16 42 70 90 100 110 128 140 170 190 210 250 290
@@ -95,6 +99,15 @@ We encountered several interesting cases in our data.
 
 None of these cases were common enough to analyze quantitatively.
 
+In short, these were **12 unusual proofs**, of which there were **7
+failures** and **5 successes**. These could have been due to flaws in
+the dataset or unusually difficult problems relative to the other
+problems in the dataset and the unusual nature of these successes make
+their actual validity more suspect than the other successes. As this
+experiment was done over several days, there may have been more
+notable proofs in the earlier runs that did not yet stand out as
+unusual because this categorization is inherently qualitative.
+
 ## Notes for follow up
 
 The trivial malformed code in the dataset likely could be detected and
@@ -112,7 +125,16 @@ reading them to make sure that they seemed reasonable, although we are
 more familiar with Lean code than the mathematics being expressed and
 Gemini might have been able to trick us.
 
+Seeing which failed proofs are easily repairable was originally
+intended to be a part of the project, but the initial success rate was
+so high that we decided to use our time and rate limited access to
+gather as many examples as we could with the one experiment.
+
 As this is a public dataset, it's possible that Gemini was
 specifically optimized to perform on this as a benchmark. Even if it
 was, the success rate was not so particularly high as to make this a
 useless benchmark.
+
+Other models, especially open models, would be interesting to
+benchmark in comparison. Additionally, finding a way to automate more
+of the process and running many more proofs would be ideal.
