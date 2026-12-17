@@ -13,15 +13,15 @@ LLMs.
 
 ### Lean Compilation Status
 
-Failures (33): 4 16 42 70 90 100 110 128 140 170 190 210 250 290 1024
-3072 6144 24576 32768 81246 98304 138258 180538 205696 234527 420524
-448398 524288 663790 686163 689618 810433 988280
+**Failures (33)**: 4 16 42 70 90 100 110 128 140 170 190 210 250 290
+1024 3072 6144 24576 32768 81246 98304 138258 180538 205696 234527
+420524 448398 524288 663790 686163 689618 810433 988280
 
-Successes (56): 1 2 3 6 7 11 20 25 35 50 60 80 120 130 160 180 200 220
-230 240 256 270 512 2048 4096 8192 12288 16384 23671 49152 65536 66534
-109891 120651 131072 135904 157657 196608 236799 262144 296088 321600
-393216 401266 501256 567299 577975 657952 722440 726754 765438 786432
-813118 860919 927705 1048576
+**Successes (56)**: 1 2 3 6 7 11 20 25 35 50 60 80 120 130 160 180 200
+220 230 240 256 270 512 2048 4096 8192 12288 16384 23671 49152 65536
+66534 109891 120651 131072 135904 157657 196608 236799 262144 296088
+321600 393216 401266 501256 567299 577975 657952 722440 726754 765438
+786432 813118 860919 927705 1048576
 
 ### Dataset Lean Bugs
 
@@ -37,9 +37,20 @@ commenting out one or two bad lines to either compile or fail in
 Gemini's code portion (16): 2 3 11 128 180 200 210 290 1024 16384
 138258 686163 810433 157657 401266 501256
 
+Of these, there were 9 successful proofs (2 3 11 180 200 16384 157657
+401266 501256) and 7 failures (128 210 290 1024 138258 686163 810433).
+
 By contrast, 135904 required *inserting* a keyword ("noncomputable")
 in the dataset's code to compile. This was done following the
 instructions of the error.
+
+In total, that means that there were **10 successful proofs** with the
+dataset bugs fixed and **7 failures** in the subset of proofs with
+broken Lean code. The bugs were fixed *after* Gemini generated its
+portion of the Lean program so it's possible that these could have
+negatively affected its performance. Time constraints and rate limits
+means that we are unable to control for every factor, especially ones
+that only became clear after the fact.
 
 ### Interesting cases
 
@@ -60,6 +71,8 @@ We encountered several interesting cases in our data.
 - 663790 (F) only had a problem statement instead of including code.
   We tried it, anyway, and Gemini could not solve it given our
   one-shot criteria.
+
+None of these cases were common enough to analyze quantitatively.
 
 ## Notes for follow up
 
