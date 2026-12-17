@@ -85,10 +85,12 @@ import AiForLean.Gemini722440
 import AiForLean.Gemini135904
 import AiForLean.Gemini23671
 import AiForLean.Gemini236799
-import AiForLean.Gemini927705
+-- import AiForLean.Gemini927705 -- successful but conflicts with 997074
 import AiForLean.Gemini321600
 import AiForLean.Gemini765438
 import AiForLean.Gemini120651
 import AiForLean.Gemini726754
 import AiForLean.Gemini296088
 import AiForLean.Gemini860919
+import AiForLean.Gemini997074
+import AiForLean.Gemini225378
