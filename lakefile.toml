@@ -8,6 +8,25 @@ pp.unicode.fun = true # pretty-prints `fun a ↦ b`
 relaxedAutoImplicit = false
 weak.linter.mathlibStandardSet = true
 maxSynthPendingDepth = 3
+# We're not looking for pretty Lean code, we're looking for Lean code
+# that passes, especially since a lot of these linter errors are in
+# the data set's Lean rather than the generated Lean. Fixing linter
+# warnings automatically is considerably less impressive than proving
+# mathematics and not in the scope of this experiment.
+weak.linter.style.docString = false
+weak.linter.style.emptyLine = false
+weak.linter.style.haveILetI = false
+weak.linter.style.header = false
+weak.linter.style.longLine = false
+weak.linter.style.setOption = false
+weak.linter.style.show = false
+weak.linter.style.whitespace = false
+weak.linter.unnecessarySeqFocus = false
+weak.linter.unreachableTactic = false
+weak.linter.unusedDecidableInType = false
+weak.linter.unusedFintypeInType = false
+weak.linter.unusedTactic = false
+weak.linter.unusedVariables = false
 
 [[require]]
 name = "mathlib"
@@ -16,3 +35,6 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "AiForLean"
+# Again, hide warnings on the code quality. Lean is extremely
+# opinionated.
+allowNonModules = true
