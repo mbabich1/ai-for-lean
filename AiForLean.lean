@@ -36,7 +36,7 @@ import AiForLean.Gemini220
 import AiForLean.Gemini230
 import AiForLean.Gemini240
 -- import AiForLean.Gemini250
-import AiForLean.Gemini256
+-- import AiForLean.Gemini256 -- successful but conflicts with 927705
 import AiForLean.Gemini270
 -- import AiForLean.Gemini290
 import AiForLean.Gemini512
