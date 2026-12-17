@@ -17,6 +17,20 @@ was an intentionally convenient stopping point.
 
 ### Lean Compilation Status
 
+The nature of the experiment is binary: either it passes the Lean 4
+compiler or it fails. We ignored the copious amounts of warnings and
+style warnings and the high success rate meant that we decided to
+limit ourselves to one run, with no attempts at fixing errors, so we
+could run as many proofs as possible. Hence, any error meant failure
+unless the error was in the prompt code from the dataset.
+
+The number of the problem is the number in the jsonl file as loaded by
+the Python library Polars, starting at 0 and going to 1376662. The
+data set did contain duplicates, but for manually selected problems we
+disregarded those and for randomly selected problems, the odds of
+duplicates was incredibly low because we only had time and rate limits
+to select 100 proofs from a data set of over a million in size.
+
 **Failures (36)**: 4 16 42 70 90 100 110 128 140 170 190 210 250 290
 1024 3072 6144 24576 32768 81246 98304 138258 180538 118295 205696
 234527 371628 420524 448398 524288 663790 686163 689618 810433 818177
