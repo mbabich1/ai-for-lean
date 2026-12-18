@@ -56,7 +56,7 @@ rather than Gemini taking more time to solve the problem. Hence, we
 are forced to use lines of code in the final generated Lean proof as a
 very imperfect proxy of the difficulty of the problem.
 
-As can be seen, most files were under 100 lines. when in the 0-49 line
+As can be seen, most files were under 100 lines. When in the 0-49 line
 range, the success rate was better than 2:1, while in the 50-99 line
 range, the success rate was closer to even, but still with more
 successes than failures. Above 100 lines, there is insufficient data
