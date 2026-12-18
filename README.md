@@ -53,7 +53,7 @@ Inside of the venv and while in the same directory as this README
 file, this can be done as follows:
 
 ```bash
-python afl/load_data.py lean.jsonl -n 1234 -p prompt.md
+python afl/load_data.py lean.jsonl -n 1234 -p main_prompt.md
 ```
 
 Replace "prompt.md" with whichever prompt you are using and 1234 with
