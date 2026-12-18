@@ -19,7 +19,7 @@ proving is done by the LLM and the dataset is only providing a
 formalization of the problem statement.
 
 ![An incomplete Lean proof with "sorry", which is then filled in
-below. This is Gemini567299.lean in our code.](lean-proofs1.png)
+below. This is Gemini567299.lean in our code.](lean-proofs-1.png)
 
 There are two projects in this directory: the Lean files in
 `AiForLean` and the Python files in `afl`. The Python files assume the
