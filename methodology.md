@@ -212,3 +212,6 @@ with repeated data entries in consecutive rows when multiple different
 labels (existing machine generated proofs) existed for that problem
 statement. This means that the main issue is simply not having enough
 time to cover the substantial dataset that we had discovered.
+
+Various states of the process described above can be seen in the
+[screenshots](screenshots) directory.
