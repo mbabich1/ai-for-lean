@@ -1,10 +1,25 @@
-AI for Lean
-===========
+AI for Lean: A Repository for Investigating Large Language Model Generation of Lean Proofs
+==========================================================================================
 
-This repository is associated with an UMBC CMSC 671 Final Project.
+This repository is associated with an UMBC CMSC 671 Final Project,
+whose paper is titled "Investigating Large Language Model Generation
+of Lean Proofs". This is a project by Michael Babich and Elizabeth
+Samotyj.
 
-This has the LLM prompts, Lean code, and Python code associated with
-the paper as well as any other relevant artifacts.
+This repository the LLM prompts, Lean code, and Python code associated
+with the paper as well as any other relevant artifacts and
+documentation.
+
+To give a small taste of what this project is doing, here is an image
+that demonstrates Gemini Neon 4 Medium completing a proof from our
+dataset, numbered 567299 in the dataset (but 65956 inside of its own
+code). This particular proof successfully compiles. The header was not
+included in the screenshot to save space: Note that all of the actual
+proving is done by the LLM and the dataset is only providing a
+formalization of the problem statement.
+
+![An incomplete Lean proof with "sorry", which is then filled in
+below. This is Gemini567299.lean in our code.](lean-proofs1.png)
 
 There are two projects in this directory: the Lean files in
 `AiForLean` and the Python files in `afl`. The Python files assume the
@@ -47,7 +62,11 @@ list. We wound up using [random.org](https://random.org/) for random
 numbers because we did not need a programmatic solution because
 running things through the chat interface was *slow*.
 
+Some Markdown files provide supplementary details as the LaTeX paper
+is very short:
+
 **A discussion of the results is located in [results.md](results.md)**
 
-**A lengthy discussion of what we did is located in
+**A lengthy discussion of what we did, which should be sufficient to
+reproduce our results, is located in
 [methodology.md](methodology.md)**
